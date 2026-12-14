@@ -6,8 +6,8 @@ import com.g2rain.member.vo.WechatWorkMemberResolveVo;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.service.annotation.PostExchange;
 
 /**
  * 企业微信会员解析内部 API。
@@ -21,7 +21,7 @@ public interface WechatWorkMemberInternalApi {
     /**
      * 解析或创建企业微信会员。
      */
-    @PostMapping("/resolve_or_create")
+    @PostExchange("/resolve_or_create")
     @Operation(
         summary = "解析或创建企业微信会员",
         description = "约定由 g2rain-iam 在受信服务网络内无鉴权直连；按租户与企业微信 external_userid 查询身份，不存在则同事务创建会员与身份",

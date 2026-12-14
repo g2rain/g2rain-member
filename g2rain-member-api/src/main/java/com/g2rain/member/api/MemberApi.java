@@ -8,8 +8,8 @@ import com.g2rain.member.vo.MemberVo;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.service.annotation.GetExchange;
 
 import java.util.List;
 
@@ -29,7 +29,7 @@ public interface MemberApi {
      * @param selectDto 查询条件DTO
      * @return 数据列表
      */
-    @GetMapping("/list")
+    @GetExchange("/list")
     @Operation(summary = "查询会员表列表", description = "根据查询条件返回会员表列表")
     Result<List<MemberVo>> selectList(MemberSelectDto selectDto);
 
@@ -39,7 +39,7 @@ public interface MemberApi {
      * @param selectDto 查询条件DTO（包含分页参数）
      * @return 分页数据
      */
-    @GetMapping("/page")
+    @GetExchange("/page")
     @Operation(summary = "分页查询会员表列表", description = "分页查询会员表列表")
     Result<PageData<MemberVo>> selectPage(PageSelectListDto<MemberSelectDto> selectDto);
 
@@ -51,7 +51,7 @@ public interface MemberApi {
      * @param memberId 会员 ID
      * @return 可签发会员资料；不可签发时抛业务错误
      */
-    @GetMapping("/active_for_token")
+    @GetExchange("/active_for_token")
     @Operation(
         summary = "复核会员可签发状态",
         description = "按 organId + memberId 校验会员存在、未删除、状态 NORMAL 且租户一致；供 IAM refresh_token 使用",
